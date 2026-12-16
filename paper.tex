@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+
+\title{An Improved Upper Bound $C_{81a} < 2.076299$ for Brun's Constant}
+\author{Nakul Tiruviluamala}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the same zero-theorem basis ([OAI26e]) and finite twin-prime prefix ($B_{\mathrm{rem}} \le 184158884967281558953693/10^{23}$ at $V = 43.399$, $h = 0.35$) as Gu (2026), we certify the improved upper bound $C_{81a} < 2.076299$ for Brun's constant, improving on Gu's bound ($< 2.076423$) by more than $1.23 \times 10^{-4}$.
+The improvement is obtained by jointly optimizing the three free analytic parameters $(t, a, B_0) = (24/100, 57/100, 25/100)$ and certifying every elementary inequality and moment integral of Sections 1--7 in exact rational arithmetic (\texttt{fractions.Fraction} plus outward-rounded integer square root, zero floats) via \texttt{verify\_c81a.py}.
+\end{abstract}
+
+\begin{theorem}
+Assuming the zero theorem of [OAI26e] for $\zeta(s)$ and all primitive Dirichlet $L$-functions and the Chaffin finite prefix bound $B_{\mathrm{rem}} \le 184158884967281558953693/10^{23}$ for $V = 43.399$, $h = 0.35$, Brun's constant satisfies
+\[
+C_{81a} < \frac{2076299}{10^6} = 2.076299.
+\]
+\end{theorem}
+
+\section{Parameter Refinement and Verification}
+Keeping $V = 43.399$ and $h = 0.35$ unchanged leaves $B_{\mathrm{rem}}$ identical to Equation (7) of Gu (2026).
+Setting $t = 24/100$, $a = 57/100$, and $B_0 = 25/100$, the standalone zero-float verifier \texttt{verify\_c81a.py} encloses $\log x$, $\exp x$, $\pi$, $e$, $z_0 = t e^{V/4} > 12365 > 6440$, $z_0^{-2/5}$, $z_0^{-4/3}$, and $\psi(\sigma/2)$ in exact rational arithmetic and certifies every inequality of Sections 1--7:
+\begin{itemize}
+\item $1/t \ge 4$, $c = 1.433513$, $U = V + c = 44.832513$, $\epsilon = 0.00371158$, $P_0 < 0.229611$;
+\item $a - 1/2 + \rho_{\min} > 0$, ensuring $H_m \ge 0$;
+\item $8 \delta F_0 \sqrt{\mathcal{A}\mathcal{B}} < 0.005099$;
+\item $B \le B_{\mathrm{rem}} + P_0 + 8\delta F_0 \sqrt{\mathcal{A}\mathcal{B}} < 2.076299$.
+\end{itemize}
+All $6/6$ planted-error negative controls are strictly refused.
+
+\end{document}
